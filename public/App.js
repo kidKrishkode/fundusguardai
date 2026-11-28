@@ -31,7 +31,7 @@ class Loader {
         #${this.layerId} {
             position: fixed;
             inset: 0;
-            background: #ffffff;
+            background: #52555a;
             z-index: 9999;
             overflow: hidden;
             opacity: 1;
@@ -513,9 +513,11 @@ let menu = 0;
 function toggle_menu(){
     if(menu==0){
         document.getElementById('mobile-drawer').style.display = "block";
+        // document.querySelector('.btn-cta-primary').style.display = "none";
         menu++;
     }else{
         document.getElementById('mobile-drawer').style.display = "none";
+        // document.querySelector('.btn-cta-primary').style.display = "block";
         menu--;
     }
 }
