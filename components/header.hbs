@@ -34,7 +34,7 @@
                 <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
             </a>
             <div class="header-profile-cluster">
-                <div class="avatar-wrapper">
+                <div class="avatar-wrapper" onclick="route('/dashboard');">
                     {{#if isHosted}}
                         <img alt="Profile" class="avatar-img"
                         src="https://kidkrishkode.github.io/fundusguardai/assets/images/dp.jpg" />
@@ -43,7 +43,7 @@
                     {{/if}}
                     <span class="avatar-badge"></span>
                 </div>
-                <button aria-label="Toggle mobile menu" class="nav-toggle-btn" id="mobile-nav-toggle" type="button">
+                <button aria-label="Toggle mobile menu" class="nav-toggle-btn" id="mobile-nav-toggle" type="button" onclick="toggle_menu();">
                     <span class="material-symbols-outlined">menu</span>
                 </button>
             </div>
@@ -58,14 +58,16 @@
             </span>
             <span class="mobile-telemetry-badge">SPI-OWL v1.0</span>
         </div>
-        <a class="mobile-link" data-path="home" onclick="route('/index');">Home</a>
-        <a class="mobile-link" data-path="workspace" onclick="route('/workspace');">Workspace</a>
-        <a class="mobile-link" data-path="about" onclick="route('/about');">About</a>
-        <a class="mobile-link" data-path="api-docs" onclick="route('/api_plugin');">API Docs</a>
-        <a class="mobile-link" data-path="app-download" onclick="route('/app');">App Download</a>
-        <a class="mobile-link" data-path="contact" onclick="route('/contact');">Contact</a>
+        <nav class="small-nav">
+            <a class="mobile-link" data-path="home" onclick="route('/index');">Home</a>
+            <a class="mobile-link" data-path="workspace" onclick="route('/workspace');">Workspace</a>
+            <a class="mobile-link" data-path="about" onclick="route('/about');">About</a>
+            <a class="mobile-link" data-path="api-docs" onclick="route('/api_plugin');">API Docs</a>
+            <a class="mobile-link" data-path="app-download" onclick="route('/app');">App Download</a>
+            <a class="mobile-link" data-path="contact" onclick="route('/contact');">Contact</a>
+        </nav>
         <div style="padding-top: 6px;">
-            <a class="btn-cta-primary" data-path="workspace" onclick="route('/workspace');"
+            <a class="btn-cta-primary m-btn-cta-primary" data-path="workspace" onclick="route('/workspace');"
                 style="width: 100%; justify-content: center;">
                 <span>Launch Diagnostic Studio</span>
                 <span class="material-symbols-outlined" style="font-size: 16px;">biotech</span>
