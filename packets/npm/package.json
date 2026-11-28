@@ -1,0 +1,32 @@
+{
+    "name": "fundusguardai",
+    "version": "1.0.0",
+    "description": "Fundus Guard AI is a autonomus Glaucoma detection system using Deep learning and XAI. This doctor advisor system not predict eye glaucoma but also define why it is consider as glaucoma.",
+    "main": "index.js",
+    "typings": "types/index.d.ts",
+    "typesVersions": { "*": { "*": ["types/index.d.ts" ] } },
+    "type": "commonjs",
+    "module": "./dist/index.mjs",
+    "exports": {
+        "require": "./index.js",
+        "import": "./dist/index.mjs"
+    },
+    "files": [
+        "index.js",
+        "index.test.js"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/kidKrishkode/fundusguardai.github.io.git"
+    },
+    "dependencies": {
+        "jsonfile": "^6.1.0",
+        "node-fetch": "^3.3.2",
+        "fluent-ffmpeg": "^2.1.3",
+        "@ffmpeg-installer/ffmpeg": "^1.1.0",
+        "sharp": "^0.32.6"
+    },
+    "author": "Krishnendu Mitra",
+    "license": "fundusguardai",
+    "homepage": "https://fundusguardai.vercel.app/"
+}
