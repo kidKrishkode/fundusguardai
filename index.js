@@ -264,6 +264,17 @@ app.get('/index', (req, res) => {
     res.status(200).redirect('/');
 });
 
+app.get('/index2', (req, res) => {
+    const nonce = res.locals.nonce;
+    const isHosted = hex.isHosted(req);
+
+    const header = hex.renderHBS(fs, handlebars, 'header', {key: '404', isHosted});
+    const footer = hex.renderHBS(fs, handlebars, 'footer', {isHosted});
+    const faq = hex.renderHBS(fs, handlebars, 'faq', {isHosted, nonce});
+    
+    res.status(200).render('index1', {nonce, isHosted, header, footer, faq});
+});
+
 app.get('/about', async (req, res) => {
     const nonce = res.locals.nonce;
     const isHosted = hex.isHosted(req);
