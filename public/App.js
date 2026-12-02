@@ -326,6 +326,9 @@ class System{
         document.documentElement.setAttribute("data-theme", theme);
         theme == 'light'?document.documentElement.classList.replace("dark", "light"):document.documentElement.classList.replace("light", "dark");
         theme == 'light'?this.color_theme = 'dark':this.color_theme = 'light';
+        let [a, b] = theme=='light'?['block', 'none']:['none', 'block'];
+        document.getElementById('sun-theme').style.display = a;
+        document.getElementById('moon-theme').style.display = b;
         memory.local_memory[0] = {
             id: 0,
             name: "Theme",
@@ -478,7 +481,6 @@ document.addEventListener("DOMContentLoaded",() => {
     memory.pullDataBase();
     if(memory.local_memory!=[]){
         setTimeout(()=>{
-            // system.toggle_theme();
             system.init();
         },1000);
     }
