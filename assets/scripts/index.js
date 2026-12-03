@@ -1,3 +1,4 @@
+
 (function initDiagnosticHUD() {
     const buttons = document.querySelectorAll('#layer-toggles .tab-btn');
     const fundusImg = document.getElementById('fundus-img');

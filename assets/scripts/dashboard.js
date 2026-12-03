@@ -85,6 +85,12 @@ if (themeBtn) {
         const nextTheme = current === 'dark' ? 'light' : 'dark';
         setTheme(nextTheme);
         showToast(`Switched to ${nextTheme === 'light' ? 'Light' : 'Dark'} mode`);
+        memory.local_memory[0] = {
+            id: 0,
+            name: "Theme",
+            value: nextTheme
+        };
+        system.pushDataBase();
     });
 }
 
