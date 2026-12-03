@@ -418,8 +418,8 @@ nav a, a:hover, a:active {
     gap: 6px;
     padding: 2px 8px;
     border-radius: 9999px;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-amber-glow);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--on-surface-variant);
     font-size: 11px;
     font-weight: 600;
     color: var(--text-secondary);
@@ -463,6 +463,15 @@ nav a, a:hover, a:active {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+#sun-theme, #moon-theme{
+    /* display: none; */
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: 1s ease-in-out;
+}
+#moon-theme{
+    display: none;
 }
 .btn-cta-primary {
     display: inline-flex;
@@ -610,7 +619,7 @@ nav a, a:hover, a:active {
 .footer-credits-banner {
     padding: 16px 20px;
     border-radius: 12px;
-    background-color: var(--bg-card);
+    background-color: var(--bg-surface);
     border: 1px solid var(--border-amber-glow);
     display: flex;
     flex-direction: column;
