@@ -14,17 +14,19 @@ const xss = require('xss-clean');
 const crypto = require('crypto');
 const cookieParser = require('cookie-parser');
 const os = require('os');
-let varchar, security, hex, Memory;
+let varchar, security, hex, Memory, router, CDN;
 try{
     varchar = require('./config/env-variables');
     security = require('./config/security');
     hex = require('./config/hex');
     Memory = require('./config/memory');
+    ({ router: cdnRoutes, CDN } = require('./config/cdn')({express, path, fs, jsonfile}));
 }catch{
     varchar = require('./config/env-variables.ts');
     security = require('./config/security.ts');
     hex = require('./config/hex.ts');
     Memory = require('./config/memory.ts');
+    ({ router: cdnRoutes, CDN } = require('./config/cdn.ts')({express, path, fs, jsonfile}));
 }
 
 require('./public/App.test.js');
@@ -34,6 +36,7 @@ const app = express();
 let server = http.createServer(app);
 const PORT = process.env.PORT || 5000;
 const AppName = "FundusGuardAI";
+const cdn = new CDN();
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -48,9 +51,10 @@ app.use('/public', (req, res, next) => {
     const staticMiddleware = express.static(path.join(__dirname, 'public'));
     staticMiddleware(req, res, next);
 });
+app.use('/cdn', cdnRoutes);
 
-app.use(bodyParser.json({ limit: '1mb' }));
-app.use(bodyParser.urlencoded({ extended: true, limit: '1mb' }));
+app.use(bodyParser.json({ limit: '5mb' }));
+app.use(bodyParser.urlencoded({ extended: true, limit: '5mb' }));
 app.use(cookieParser());
 
 const limiter = rateLimit({
