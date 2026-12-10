@@ -33,35 +33,33 @@
         width: 150px;
         margin: 10% auto 10px auto;
         user-select: none;
-        img{
-            width: 100%;
-        }
+    }
+    .image img{
+        width: 100%;
     }
     .content{
         margin: 10px auto; 
         text-align: center; 
         font-family: sans-serif;
         color: #92A0AA;
-        h2{
-            font-weight: 600;
-            color: #627586;
-        }
-        p{
-            padding: 0px 10px;
-        }
-        .flx{
-            width: 30%;
-            margin: 0px auto;
-        }
+    }
+    .content h2{
+        font-weight: 600;
+        color: #627586;
+    }
+    .content p{
+        padding: 0px 10px;
+    }
+    .content .flx{
+        width: 30%;
+        margin: 0px auto;
     }
     .emergancy{
         display: none;
     }
     @media only screen and (max-width: 900px), only screen and (min-width: 900px) and (max-width: 1200px) {
-        .content{
-            .flx{
-                width: 90%;
-            }
+        .content .flx{
+            width: 90%;
         }
         .emergancy{
             display: block;
@@ -76,7 +74,8 @@
             border: 0.5px solid #627586;
             border-radius: 5px;
             overflow: hidden;
-            .head{
+        }
+        .emergancy .head{
                 font-size: 14px;
                 font-family: sans-serif;
                 font-weight: 600;
@@ -85,15 +84,14 @@
                 border-right: 0.5px solid #627586;
                 padding: 4px 8px;
                 cursor: pointer;
-            }
-            .body{
+        }
+        .emergancy .body{
                 font-size: 12px;
                 font-family: consolas;
                 padding: 4px 8px;
-                a{
+        }
+        .emergancy .body a{
                     color: #627586!important;
-                }
-            }
         }
     }
 </style>
