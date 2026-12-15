@@ -328,7 +328,8 @@ app.get('/api_reg', async (req, res) => {
     const header = hex.renderHBS(fs, handlebars, 'header', {key: '404', isHosted});
     const footer = hex.renderHBS(fs, handlebars, 'footer', {isHosted});
 
-    res.status(200).render('api_reg', {nonce, isHosted, header, footer});
+    res.status(200).redirect('/login');
+    // res.status(200).render('api_reg', {nonce, isHosted, header, footer});
 });
 
 app.get('/app', async (req, res) => {
@@ -344,6 +345,16 @@ app.get('/app', async (req, res) => {
 
 app.get('/api_docs', async (req, res) => {
     res.status(400).render('notfound',{error: 400, message: "Api documentation not avalible for week developer mindset, find it using your coding skill."});
+});
+
+app.get('/login', async (req, res) => {
+    const nonce = res.locals.nonce;
+    const isHosted = hex.isHosted(req);
+
+    const header = hex.renderHBS(fs, handlebars, 'header', {key: '404', isHosted});
+    const footer = hex.renderHBS(fs, handlebars, 'footer', {isHosted});
+    
+    res.status(200).render('login', {nonce, isHosted, header, footer});
 });
 
 app.get('/dashboard', async (req, res) => {
