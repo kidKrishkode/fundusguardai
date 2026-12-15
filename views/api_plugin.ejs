@@ -44,7 +44,7 @@
         <div class="hero-split-grid">
           <div class="hero-left-col">
             <div class="eyebrow-badge"><span class="pulse-dot"></span>Developer Ecosystem • RESTful API &amp; Native
-              Client SDKs v2.4</div>
+              Client SDKs v1.0</div>
             <h1 class="hero-title">Integrate Clinical-Grade Retinal Glaucoma AI Into Your Stack</h1>
             <p class="hero-subtitle">Seamlessly plug autonomous cup-to-disc ratio (CDR) segmentation, ISNT neuroretinal
               rule checking, and multimodal biometrics inference into your web, mobile, hospital EHR, or embedded
@@ -101,7 +101,7 @@
               </div>
               <p class="section-desc">Use <code class="inline-code">fg_live_...</code> for production clinical pipelines
                 or <code class="inline-code">fg_test_...</code> for sandboxed evaluation.</p>
-              <div><a class="btn-primary" onclick="route('/contact');"><span>Request API Credentials</span><span
+              <div><a class="btn-primary" onclick="route('/api_reg');"><span>Request API Credentials</span><span
                     class="material-symbols-outlined">arrow_forward</span></a></div>
             </div>
           </div>
@@ -112,7 +112,7 @@
               <div class="sdk-card-title-group">
                 <div class="sdk-icon-box"><span class="material-symbols-outlined">javascript</span></div>
                 <h3 class="sdk-card-title">Node.js / TypeScript SDK</h3>
-              </div><span class="sdk-status-badge">v2.4.1 Latest</span>
+              </div><span class="sdk-status-badge">v1.0.1 Latest</span>
             </div>
             <p class="sdk-card-desc">Native TypeScript &amp; JavaScript bindings with zero external neural runtime
               dependencies, streaming multipart uploads, automatic retry exponential backoff, and WebGL canvas rendering
@@ -122,10 +122,10 @@
                 <div class="sdk-subtabs"><button class="sdk-subtab-btn active" type="button">npm</button><button
                     class="sdk-subtab-btn" type="button">pnpm</button><button class="sdk-subtab-btn"
                     type="button">yarn</button></div><button class="sdk-copy-btn" type="button"
-                  onclick="navigator.clipboard.writeText('npm install @fundusguard/sdk')"><span
+                  onclick="navigator.clipboard.writeText('npm install https:/\/fundusguardai.onrender.com/cdn/install/npm/fgai')"><span
                     class="material-symbols-outlined">content_copy</span><span>Copy</span></button>
               </div>
-              <div class="sdk-cmd-line"><span class="sdk-cmd-prompt">$</span><span>npm install @fundusguard/sdk</span>
+              <div class="sdk-cmd-line"><span class="sdk-cmd-prompt">$</span><span>npm install "https://fundusguardai.onrender.com/cdn/install/npm/fgai"</span>
               </div>
             </div>
           </div>
@@ -134,7 +134,7 @@
               <div class="sdk-card-title-group">
                 <div class="sdk-icon-box"><span class="material-symbols-outlined">terminal</span></div>
                 <h3 class="sdk-card-title">Python SDK &amp; PyTorch Wrapper</h3>
-              </div><span class="sdk-status-badge">v2.4.0 Latest</span>
+              </div><span class="sdk-status-badge">v1.0.0 Latest</span>
             </div>
             <p class="sdk-card-desc">Official Python bindings with native PyTorch/ONNX tensor pipelines, DICOM/TIFF
               ingestion, and async batch inference support.</p>
@@ -143,10 +143,10 @@
                 <div class="sdk-subtabs"><button class="sdk-subtab-btn active" type="button">pip</button><button
                     class="sdk-subtab-btn" type="button">conda</button><button class="sdk-subtab-btn"
                     type="button">poetry</button></div><button class="sdk-copy-btn" type="button"
-                  onclick="navigator.clipboard.writeText('pip install fundusguard-ai')"><span
+                  onclick="navigator.clipboard.writeText('pip install https:/\/fundusguardai.onrender.com/cdn/install/pip/fgai')"><span
                     class="material-symbols-outlined">content_copy</span><span>Copy</span></button>
               </div>
-              <div class="sdk-cmd-line"><span class="sdk-cmd-prompt">$</span><span>pip install fundusguard-ai</span>
+              <div class="sdk-cmd-line"><span class="sdk-cmd-prompt">$</span><span>pip install "https://fundusguardai.onrender.com/cdn/install/pip/fgai"</span>
               </div>
             </div>
           </div>
@@ -161,15 +161,14 @@
               language, shell script, or hospital PACS webhook.</p>
             <div class="sdk-terminal-box">
               <div class="sdk-terminal-bar">
-                <div class="sdk-subtabs"><button class="sdk-subtab-btn active" type="button">bash</button><button
-                    class="sdk-subtab-btn" type="button">powershell</button></div><button class="sdk-copy-btn"
+                <div class="sdk-subtabs">
+                  <button class="sdk-subtab-btn active" type="button">powershell</button></div><button class="sdk-copy-btn"
                   type="button"
-                  onclick="navigator.clipboard.writeText('curl -X POST https:/\/api.fundusguard.ai/v2/inference/glaucoma-detect -H &quot;X-Fundus-API-Key: fg_live_...&quot; -F &quot;fundus_image=@scan.jpg&quot;')"><span
+                  onclick="navigator.clipboard.writeText(document.getElementById('curlCmd').innerText)"><span
                     class="material-symbols-outlined">content_copy</span><span>Copy</span></button>
               </div>
-              <div class="sdk-cmd-line"><span class="sdk-cmd-prompt">$</span><span>curl -X POST
-                  https://api.fundusguard.ai/v2/inference/glaucoma-detect -H "X-Fundus-API-Key: fg_live_..." -F
-                  "fundus_image=@scan.jpg"</span></div>
+              <div class="sdk-cmd-line"><span class="sdk-cmd-prompt">$</span><span id="curlCmd">curl -o ./fundusguardai/v1.zip "https://fundusguardai.onrender.com/cdn/download/zip/v1" && unzip -o ./fundusguardai/v1.zip -d ./funduaguardai/ && rm ./funduaguardai/v1.zip</span>
+              </div>
             </div>
           </div>
           <div class="sdk-card">
@@ -177,18 +176,18 @@
               <div class="sdk-card-title-group">
                 <div class="sdk-icon-box"><span class="material-symbols-outlined">desktop_windows</span></div>
                 <h3 class="sdk-card-title">Winget / Windows CLI</h3>
-              </div><span class="sdk-status-badge">v2.4.1 Verified</span>
+              </div><span class="sdk-status-badge">v1.0.1 Verified</span>
             </div>
             <p class="sdk-card-desc">Standalone Windows CLI &amp; local INT8/FP16 inference tool for offline clinic
               workstations and automated batch screening.</p>
             <div class="sdk-terminal-box">
               <div class="sdk-terminal-bar">
-                <div class="sdk-subtabs"><button class="sdk-subtab-btn active" type="button">winget</button><button
-                    class="sdk-subtab-btn" type="button">scoop</button></div><button class="sdk-copy-btn" type="button"
-                  onclick="navigator.clipboard.writeText('winget install FundusGuard.CLI')"><span
+                <div class="sdk-subtabs"><button class="sdk-subtab-btn active" type="button">winget</button></div>
+                <button class="sdk-copy-btn" type="button"
+                  onclick="navigator.clipboard.writeText(document.getElementById('wingetCmd').innerText)"><span
                     class="material-symbols-outlined">content_copy</span><span>Copy</span></button>
               </div>
-              <div class="sdk-cmd-line"><span class="sdk-cmd-prompt">$</span><span>winget install FundusGuard.CLI</span>
+              <div class="sdk-cmd-line"><span class="sdk-cmd-prompt">$</span><span id="wingetCmd">winget install ./fundusguardai/v1.zip "https://fundusguardai.onrender.com/cdn/download/zip/v1" && unzip -o ./fundusguardai/v1.zip -d ./funduaguardai/ && rm ./funduaguardai/v1.zip</span>
               </div>
             </div>
           </div>
@@ -206,8 +205,8 @@
             </p>
             <div class="info-card">
               <h3>Gateway Telemetry</h3>
-              <p>Endpoint: <code class="inline-code">https://api.fundusguard.ai/v2/inference/glaucoma-detect</code></p>
-              <p>Average Latency: <strong>142ms</strong> (v2.4 TensorRT FP16)</p>
+              <p>Endpoint: <code class="inline-code">https://fundusguardai.onrender.com/api/v1/gla_fundus</code></p>
+              <p>Average Latency: <strong>142ms</strong> (v1.0 TensorRT FP16)</p>
               <p>Payload Format: <code class="inline-code">multipart/form-data</code></p>
             </div>
           </div>
@@ -235,7 +234,7 @@ export function ClinicalTriagePanel({ patientId = "PAT-9081" }) {
   const [file, setFile] = useState(null);
   const { runInference, result, loading } = useFundusInference({
     apiKey: process.env.REACT_APP_FUNDUSGUARD_TOKEN,
-    modelVariant: "v2.4-spi-owl",
+    modelVariant: "v1.0-spi-owl",
     zeroRetention: true
   });
 
@@ -277,7 +276,7 @@ export function ClinicalTriagePanel({ patientId = "PAT-9081" }) {
             <span class="section-eyebrow">HTTP Protocol Specifications</span>
             <div class="endpoint-badge-row">
               <span class="method-pill">POST</span>
-              <span class="endpoint-path">/v2/inference/glaucoma-detect</span>
+              <span class="endpoint-path">/v1/gla_fundus</span>
             </div>
             <p class="section-desc">
               Accepts a color fundus photograph or red-free retinal angiogram (PNG, JPEG, or DICOM) accompanied by
@@ -335,7 +334,7 @@ export function ClinicalTriagePanel({ patientId = "PAT-9081" }) {
   "status": "success",
   "inference_id": "inf_982f1b4a0c8d",
   "timestamp": "2025-05-18T14:32:01Z",
-  "model_version": "v2.4-spi-owl-fp16",
+  "model_version": "v1.0-spi-owl-fp16",
   "prediction": {
     "glaucoma_suspect": true,
     "severity": "MODERATE_SUSPECT",
